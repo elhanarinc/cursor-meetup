@@ -86,9 +86,9 @@ table {
 
 <!-- _class: storyly-brand -->
 
-# MCP: Yapay Zeka ile Geliştirmenin Geleceği
+# MCP ile Geliştirmede Yeni Çağ
 
-**Model-Context Protocol ile Projelerinizi Işın Hızına Taşıyın**
+**Kodunuzu 10 Kat Hızlandıran Model Context Protocol**
 
 *Ankara Cursor Meetup - Temmuz 2025*
 
@@ -153,201 +153,517 @@ table {
 
 ---
 
-## Çözülmesi Gereken Temel Sorun
+## Şu An Karşılaştığımız Ana Problem
 
 <div class="two-column">
 
 <div>
 
-### Problem: Araçlar Arasındaki Duvarlar
-- Yapay zeka araçları, projemizin **gerçek bağlamından kopuk** çalışır.
-- Her uygulama için **ayrı ve zahmetli** entegrasyonlar gerekir.
-- İnternetteki bilgi **güncelliğini yitirmiş** ve **güvenilmez** olabilir.
-- Verileri ve kodları **sürekli manuel olarak** aktarmak zorunda kalırız.
+### Sorun: Dağınık Araçlar, Kayıp Zaman
+
+- AI araçları projelerimizin **gerçek durumundan habersiz** çalışıyor
+- Her yeni entegrasyon için **ayrı kurulum ve öğrenme** süreci yaşıyoruz  
+- İnternetteki bilgiler **eski ve güvenilmez** olabiliyor
+- Sürekli **copy-paste** ile manuel veri taşımacılığı yapıyoruz
 
 </div>
 
 <div>
 
-### Çözüm: Evrensel Bir İletişim Dili
-- MCP, tüm araçların **aynı dili konuşmasını** sağlar.
-- Yapay zekaya **proje dosyalarına, dokümanlara ve tasarım araçlarına** güvenli erişim hakkı verir.
-- **Gerçek zamanlı ve güncel** bilgiyle çalışır.
-- Tıpkı web için **HTTP** ne anlama geliyorsa, yapay zeka destekli geliştirme için **MCP** de odur.
+### Çözüm: Tek Dil, Tüm Araçlar
+
+- MCP sayesinde **tüm araçlar aynı standart** üzerinde konuşuyor
+- AI'ya **canlı proje verilerine güvenli erişim** sağlıyoruz
+- **Anlık ve güncel** bilgilerle çalışabiliyoruz
+- Web için **HTTP** neyse, AI geliştirme için **MCP** de o
 
 </div>
 </div>
 
 ---
 
-## MCP: Geliştiricinin Yeni Gücü
+## MCP'yi Anlamanın En Kolay Yolu
 
 <div class="highlight-box">
-  <h3>Analoji: Web Servisleri ve REST API</h3>
-  <p>REST API'lar çıkmadan önce, her servis birbiriyle farklı ve karmaşık yöntemlerle konuşurdu. REST, bu karmaşayı bitirerek evrensel bir standart getirdi ve bugünün modern internetini mümkün kıldı.</p>
+  <h3>90'lar Hatırlayalım: Web Öncesi Dönem</h3>
+  <p>REST API'lar yokken her servis kendi özel protokolüyle çalışıyordu. REST geldi, bu kargaşayı bitirdi ve bugünkü modern web'i doğdu.</p>
 </div>
 
 <div class="highlight-box">
-  <h3>MCP'nin Rolü: AI Araçları için Evrensel Protokol</h3>
-  <p>Bugün yapay zeka araçları da benzer bir karmaşa içinde. MCP, bu dağınıklığı ortadan kaldırır. Figma'dan koda, güncel dokümandan teste kadar tüm araçların AI ile tek ve güvenli bir dil üzerinden konuşmasını sağlar. <strong>MCP, geliştirmenin yeni işletim sistemidir.</strong></p>
+  <h3>Bugün AI Dünyası da Aynı Noktada</h3>
+  <p>Her AI aracı kendi kurallarıyla çalışıyor. MCP bu dağınıklığı bitiriyor. Figma'dan GitHub'a, dokümanlardan veritabanına kadar her şey tek dille konuşuyor. <strong>MCP, AI geliştirmenin standart protokolü.</strong></p>
 </div>
+
+---
+
+<!-- _class: lead -->
+
+# MCP'nin Teknik Altyapısı: Motor Nasıl Çalışır?
+
+---
+
+## MCP'nin Protokol Mimarisi: JSON-RPC 2.0 Temeli
+
+<div class="two-column">
+
+<div>
+
+### Temel Protokol Katmanı
+
+- **JSON-RPC 2.0 Standardı**: Tüm mesajlaşma evrensel protokol üzerinde
+- **3 Mesaj Tipi**: Request, Response, Notification
+- **Stateful Bağlantılar**: Session yönetimi ve süreklilik
+- **İki Yönlü İletişim**: Client ↔ Server tam dupleks
+
+</div>
+
+<div>
+
+### Transport Katmanları (2025)
+
+- **Streamable HTTP**: POST + SSE hibrit yaklaşım
+- **STDIO**: Process-based yerel sunucular
+- **WebSocket**: Gerçek zamanlı uygulamalar (topluluk)
+- **HTTP**: Geleneksel REST benzeri entegrasyonlar
+
+</div>
+
+</div>
+
+<div class="highlight-box">
+  <h3>💡 Teknik İçgörü</h3>
+  <p>MCP, REST API mantığını JSON-RPC verimliliği ile birleştirerek, yapay zeka için optimize edilmiş bir protokol yaratır.</p>
+</div>
+
+---
+
+## MCP İsteği Nasıl İşlenir? (1/2)
+
+### 1. Bağlantı ve Karşılama
+
+<div class="two-column">
+
+<div>
+
+**İlk Adım: Handshake**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "initialize", 
+  "params": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": ["tools", "resources"]
+  }
+}
+```
+
+</div>
+
+<div>
+
+**Karşılık: Yeteneklerin Tanıtılması**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "capabilities": {
+      "tools": {...},
+      "resources": {...}
+    }
+  }
+}
+```
+
+</div>
+
+</div>
+
+---
+
+## MCP İsteği Nasıl İşlenir? (2/2)
+
+### 2. Araç Keşfi ve Kullanımı
+
+<div class="two-column">
+
+<div>
+
+**Mevcut Araçları Listele**
+
+```json
+{
+  "method": "tools/list",
+  "result": {
+    "tools": [
+      {"name": "search_docs"},
+      {"name": "analyze_code"}
+    ]
+  }
+}
+```
+
+</div>
+
+<div>
+
+**Aracı Çalıştır**
+
+```json
+{
+  "method": "tools/call",
+  "params": {
+    "name": "search_docs",
+    "arguments": {"query": "React hooks"}
+  }
+}
+```
+
+</div>
+
+</div>
+
+---
+
+## Transport Katmanları Derinlemesine: HTTP + SSE Hibrit Model
+
+<div class="two-column">
+
+<div>
+
+### Streamable HTTP (2025 Standart)
+
+```http
+POST /mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {...}
+}
+```
+
+**Server Yanıtı:**
+
+- **Tek Cevap:** `Content-Type: application/json`
+- **Streaming:** `Content-Type: text/event-stream`
+
+</div>
+
+<div>
+
+### Server-Sent Events (SSE) Akışı
+
+```
+data: {"jsonrpc": "2.0", "method": "progress", 
+       "params": {"progress": 0.3}}
+
+data: {"jsonrpc": "2.0", "method": "progress",
+       "params": {"progress": 0.7}}
+
+data: {"jsonrpc": "2.0", "id": "123",
+       "result": {"content": "..."}}
+```
+
+**Avantajları:**
+
+- Stateless sunucu desteği
+- Kesintiye dayanıklılık
+- Bulut altyapısı uyumluluğu
+
+</div>
+
+</div>
+
+---
+
+## Session Yönetimi: Bağlantıyı Canlı Tutar
+
+### Session Nasıl Çalışır?
+
+```http
+POST /mcp
+Mcp-Session-Id: uuid-1234-5678
+MCP-Protocol-Version: 2025-06-18
+Authorization: Bearer <token>
+```
+
+**Session Yaşam Döngüsü:**
+
+1. **Başlangıç** → Session ID alır  
+2. **Devam** → Her istekte Session ID gönderir
+3. **Yönetim** → Server durumu takip eder
+4. **Bitiş** → Timeout veya manuel kapatma
+
+---
+
+## Güvenlik: Enterprise Seviye Koruma
+
+### Çok Katmanlı Güvenlik Sistemi
+
+<div class="two-column">
+
+<div>
+
+#### Transport Güvenliği
+
+- **HTTPS + OAuth 2.0**
+- **Session tabanlı yetkilendirme**
+- **Origin validation + CORS**
+
+</div>
+
+<div>
+
+#### Veri Güvenliği  
+
+- **Granular izin kontrolü**
+- **Sıfır güven modeli**
+- **Dinamik yetki yönetimi**
+
+</div>
+
+</div>
+
+### Örnek Yetki Yapısı
+
+```json
+{
+  "tools": {"required": ["file:read", "db:query"]},
+  "resources": {"scopes": ["user:*", "project:123"]}
+}
+```
+
+---
+
+## Gerçek Hayat Örneği: "React Optimizasyonu Yap"
+
+### MCP Motor Nasıl Çalışıyor? (1/2)
+
+<div class="two-column">
+
+<div>
+
+#### 1. İsteği Anlama (50ms)
+
+```
+Cursor AI
+↓
+"React" + "performans" 
+→ Context7 gerekli
+→ Dosya sistemi gerekli
+```
+
+</div>
+
+<div>
+
+#### 2. Paralel Çalışma (200ms)  
+
+```
+Eş Zamanlı İstekler:
+├── Context7: React dokümanları
+├── Dosya Sistemi: kod analizi
+└── GitHub: en iyi pratikler
+```
+
+</div>
+
+</div>
+
+---
+
+## Gerçek Hayat Örneği: "React Optimizasyonu Yap"
+
+### MCP Motor Nasıl Çalışıyor? (2/2)
+
+#### 3. Sonuçları Birleştirme (300ms)
+
+```
+Bilgi Sentezi:
+✓ Güncel React patterns (Context7'den)
+✓ Mevcut kod yapısı (Dosya sisteminden)  
+✓ Optimize edilebilir alanlar (GitHub'dan)
+→ Özelleştirilmiş çözüm üretimi
+```
+
+### ⚡ Gerçek Dünya Başarı Hikayeleri
+
+- **Raygun:** Problem çözüm süresi %40 azaldı
+- **Block:** 12,000+ günlük araç çağrısı, 200ms altı gecikme  
+- **Apollo:** 500+ eş zamanlı satış süreci yönetimi
+
+---
+
+## Neden REST'ten Daha İyi? (1/2)
+
+### Geleneksel REST API Yaklaşımı
+
+```http
+POST /api/analyze
+{"file": "dataset.csv", "operation": "analysis"}
+
+→ HTTP 202 Accepted  
+→ Sürekli polling: GET /status/123
+→ Ayrı endpoint'ler
+→ Anlık geri bildirim yok
+```
+
+**Ana Sorunlar:**
+
+- 🚫 Çoklu istek-cevap döngüleri
+- 🚫 Anlık geri bildirim eksikliği  
+- 🚫 Kaynak yönetimi zorluğu
+
+---
+
+## Neden REST'ten Daha İyi? (2/2)
+
+### MCP'nin Streamable HTTP Yaklaşımı
+
+```http
+POST /mcp
+Accept: application/json, text/event-stream
+
+→ SSE stream başlar
+→ Anlık bildirimler
+→ Ara sonuçlar
+→ Nihai cevap
+```
+
+**Temel Avantajlar:**
+
+- ✅ Tek bağlantı, çoklu cevap
+- ✅ Anlık ilerleme takibi
+- ✅ Durumsuz sunucu seçeneği  
+- ✅ Altyapı uyumluluğu
 
 ---
 
 ## MCP Nasıl Çalışır?: Bir Geliştirici Senaryosu
 
 ### 1. Amaç: Modern bir "Yapılacaklar Listesi" uygulaması yapmak
+
 Geliştirici, projeyi oluşturur ve Cursor'a amacını yazar:
 <p class="quote">
 "Modern React ve TypeScript kullanarak, erişilebilirlik standartlarına uygun, performanslı bir yapılacaklar listesi uygulaması oluşturmak istiyorum. State yönetimi için en güncel hook'ları kullan."
 </p>
 
-### 2. MCP'nin Devreye Girmesi
-Cursor, bu isteği anlar ve MCP aracılığıyla ilgili araçları tetikler:
-- **Context7 MCP:** En güncel React (v18+) ve TypeScript dokümanlarını tarar. `useReducer`, `useMemo` gibi hook'lar için en iyi pratikleri bulur.
-- **Figma MCP:** Eğer bir tasarım varsa, renkleri, fontları ve bileşen yapısını analiz eder.
+### 2. MCP'nin Devreye Girmesi (Teknik Detay)
+
+Cursor, bu isteği anlar ve arkada **JSON-RPC 2.0 protokolü** ile MCP sunucularını tetikler:
+
+**Paralel MCP İstekleri:**
+
+- **Context7 MCP** → `tools/call` → `{"method": "search_docs", "query": "React 18 hooks best practices"}`
+- **Figma MCP** → `resources/read` → `{"uri": "figma://design/todo-app/components"}`
+- **File System MCP** → `tools/call` → `{"method": "create_project", "template": "react-ts"}`
 
 ### 3. Sonuç: Saniyeler İçinde Üretime Hazır Kod
-Yapay zeka, topladığı bu **güvenilir ve güncel** bilgilerle, projenin bağlamına tam olarak uyan, yüksek kaliteli ve test edilebilir kod üretir.
+
+Yapay zeka, **SSE stream** üzerinden aldığı bu güncel bilgilerle, projenin bağlamına tam olarak uyan, yüksek kaliteli kod üretir.
 
 ---
 
-## Peki, Neden MCP Kullanmalısınız?
+## MCP Size Neler Kazandırır?
 
 <div class="two-column">
 
 <div>
 
-### 🚀 Geliştirme Hızını Işınlayın
-Manuel araştırma, deneme-yanılma ve doküman okuma saatlerini ortadan kaldırın. Fikirden üretime geçiş süresini **10 kata kadar** hızlandırın.
+### 🚀 Hız: Saatlerce Zaman Kazanın
 
-### ✅ Kod Kalitesini Garanti Altına Alın
-Her zaman en güncel framework yapıları, en iyi güvenlik pratikleri ve projenizin standartlarına uygun kodlar yazın. "Teknik borcu" daha başlamadan bitirin.
+Manuel doküman okuma, araştırma yapma ve copy-paste işlemlerini unutun. Fikirden çalışan koda geçiş sürenizi **10 katına** çıkarın.
+
+### ✅ Kalite: Güncel ve Doğru Kod
+
+Framework'lerin en son sürümleri, kanıtlanmış güvenlik pratikleri ve proje standartlarınıza uygun kod. Teknik borç biriktirme derdine son.
 
 </div>
 <div>
 
-### 💡 Yaratıcılığa Odaklanın, Rutinden Kurtulun
-Boş proje oluşturmak, bağımlılıkları yönetmek, stil kodlarını yazmak gibi sıkıcı işleri yapay zekaya bırakın. Enerjinizi **gerçek problemleri çözmeye** ve inovasyona harcayın.
+### 💡 Odak: Yaratıcılık, Rutin İş Değil
 
-### 🌐 Evrensel Entegrasyon
-Figma'dan Notion'a, GitHub'dan veritabanınıza kadar tüm araçlarınızı geliştirme sürecine dahil edin. Her şey birbiriyle konuşur, her şey senkronize çalışır.
+Boilerplate kod yazmak, paket yönetimi, CSS ayarları gibi rutin işleri AI'ya bırakın. Enerjinizi **gerçek değer yaratacak** işlere harcayın.
+
+### 🌐 Bütünlük: Tüm Araçlarınız Bir Arada
+
+Figma, GitHub, Notion, veritabanınız... Hepsi tek bir akış içinde çalışsın. Araç değiştirme, context kaybetme derdi yok.
 
 </div>
 </div>
 
 ---
 
-## En Popüler MCP Sunucuları (Temmuz 2025)
+## MCP Ekosistemine Hızlı Bakış (2025)
 
-<div class="three-column" style="font-size: 0.9em;">
+<div class="two-column">
 
 <div>
 
-### Geliştirme
+### 🔥 En Popüler MCP'ler
+
 - **Context7** - Canlı dokümanlar
-- **GitHub MCP** - Kod ve repo yönetimi
-- **Database MCP** - SQL optimizasyonu
-- **AWS MCP** - Bulut yönetimi
+- **Figma** - Tasarımdan koda geçiş  
+- **GitHub** - Kod repository yönetimi
+- **Database** - SQL ve NoSQL entegrasyonu
+- **Notion** - Proje dokümantasyonu
 
 </div>
 
 <div>
 
-### Tasarım & İçerik
-- **Figma MCP** - Tasarımdan koda geçiş
-- **Notion MCP** - Proje dokümantasyonu
-- **Slack MCP** - Takım içi iletişim
-- **Jira MCP** - Proje yönetimi
+### 📊 Büyüme Metrikleri
 
-</div>
-
-<div>
-
-### Yapay Zeka & Otomasyon
-- **OpenAI MCP** - GPT modelleri
-- **Anthropic MCP** - Claude modelleri
-- **Perplexity MCP** - AI destekli arama
-- **Özel MCP'ler** - Kurumsal çözümler
+- **300+** aktif MCP sunucusu
+- **50+** günlük yeni kurulum  
+- **400%** geliştirici topluluk büyümesi
+- **70%** Fortune 500 adaptasyon hedefi (2026)
 
 </div>
 
 </div>
-
-<br>
-<p style="text-align: center; font-size: 18px;">
-<strong>300'den fazla topluluk aracı | Her gün 50'den fazla yeni kurulum</strong>
-</p>
 
 ---
 
 <!-- _class: demo-screen -->
 
-# 🚀 Canlı Demo Zamanı!
+# 🚀 Canlı Demo Zamanı
+
 ## Context7 ve Figma MCP ile Sıfırdan Proje
 
 ---
 
-## Demo Hedefi: Görev Listesi Uygulaması
+## 🚀 Canlı Demo: MCP Gücünü Gösterelim
 
 <div class="two-column">
 
 <div>
 
-### Ne Yapacağız?
-- Modern bir **React** uygulaması
-- **TypeScript** ile tip güvenliği
-- **Duyarlı (Responsive)** tasarım
-- **Erişilebilirlik (Accessibility)** özellikleri
-- **Üretime hazır (Production Ready)** kod
+### 🎯 Demo Hedefi
+
+Modern **React + TypeScript** todo uygulaması:
+
+- ⚡ Context7 → Güncel dokümanlar
+- 🎨 Figma → Tasarım sistemleri  
+- 🔧 File System → Kod oluşturma
+- **Süre: 8 dakika**
 
 </div>
 
 <div>
 
-### Kullanacağımız Araçlar
-1. **Context7 MCP** → Güncel React dokümanları
-2. **Figma MCP** → Tasarımdan koda geçiş
-3. **Cursor IDE** → AI destekli geliştirme
-4. **Tahmini Süre: 15 dakika**
+### 📊 Beklenen Sonuç
 
-</div>
+- ✅ Tamamen çalışan uygulama
+- ✅ Modern React patterns
+- ✅ Figma tasarım uyumluluğu
+- ✅ Production-ready kod
 
-</div>
-
-<div class="highlight-box">
-  <p style="font-size: 18px;"><strong>Geleneksel Yöntemle: 4-6 saat | MCP Destekli Yöntemle: 15 dakika</strong></p>
-</div>
-
----
-
-## Demo 1: Context7 MCP - Proje Mimarisi
-
-<div class="two-column">
-
-<div>
-
-### Proje Kurulumu (1 dakika)
-```bash
-# Modern bir React + TypeScript projesi başlat
-npx create-react-app todo-app --template typescript
-```
-
-### Yapay Zekaya Verdiğimiz Talimat
-<p class="quote">
-"Context7 mcpsini kullan, araştır ve modern bir React ve TypeScript 'todo' uygulaması için temel yapıyı oluştur. Performans için `useMemo` ve `useCallback` gibi hook'ları kullan. Erişilebilirlik için ARIA etiketlerini ekle."
-</p>
-
-</div>
-
-<div>
-
-### Beklenen Çıktılar
-- ✅ React 18+ standartlarında bileşen yapısı
-- ✅ Tip güvenliği için TypeScript arayüzleri (`interface`)
-- ✅ Performans odaklı hook'ların doğru kullanımı
-- ✅ Erişilebilirlik için anlamlı ARIA etiketleri
-- ✅ Modern ve esnek CSS yapısı
+**Geleneksel: 4-6 saat → MCP: 8 dakika!**
 
 </div>
 
@@ -355,27 +671,56 @@ npx create-react-app todo-app --template typescript
 
 ---
 
-## Demo 2: Figma MCP - Tasarımdan Koda
+## Canlı Demo: MCP ile Hızlı Geliştirme
 
-<div class="two-column">
+### 🎬 Demo Senaryosu (~15 dakika)
+
+<div class="three-column" style="font-size: 0.9em;">
 
 <div>
 
-### Figma İçin Talimatımız
-<p class="quote">
-"Bu Figma tasarımını [FIGMA_LINK] bir React bileşenine dönüştür. Proje genelinde tutarlılık için Tailwind CSS kullan ve mobil uyumlu hale getir."
-</p>
+#### 1. Context7 MCP (~10dk)
+
+**Prompt:**
+"Context7 ile modern React todo uygulaması oluştur"
+
+**Sonuç:**
+
+- React 18+ patterns
+- TypeScript interfaces
+- Performance hooks
+- Accessibility features
 
 </div>
 
 <div>
 
-### Figma MCP'nin Sağladıkları
-- 🎨 **Renk Paleti** (CSS değişkenleri olarak)
-- 📐 **Hizalama ve Boşluklar** (Tutarlı `margin`/`padding`)
-- 🎭 **Tipografi** (Font aileleri, boyutları)
-- 📱 **Kırılım Noktaları** (Farklı cihazlar için `breakpoint`'ler)
-- 🧩 **Hazır Bileşenler** (Modüler ve yeniden kullanılabilir JSX)
+#### 2. Figma MCP (~5dk)  
+
+**Prompt:**
+"Figma tasarımını React koduna çevir"
+
+**Sonuç:**
+
+- CSS design tokens
+- Responsive breakpoints
+- Component library
+- Tailwind integration
+
+</div>
+
+<div>
+
+#### 3. Entegrasyon (~5dk)
+
+**Final Assembly:**
+
+- Bileşenleri birleştir
+- State management
+- Test çalıştır
+- Production build
+
+**🎉 Sonuç: Çalışan uygulama!**
 
 </div>
 
@@ -390,6 +735,7 @@ npx create-react-app todo-app --template typescript
 <div>
 
 ### Geleneksel Süreç (4-6 Saat)
+
 ```
 ⏱️ Toplam Süre: 4-6 saat
 ├── Araştırma (Google, Docs) (90 dk)
@@ -408,6 +754,7 @@ npx create-react-app todo-app --template typescript
 <div>
 
 ### MCP Destekli Süreç (15 Dakika)
+
 ```
 ⚡️ Toplam Süre: 15 dakika
 ├── Context7 → Güncel mimari (3 dk)
@@ -427,52 +774,56 @@ npx create-react-app todo-app --template typescript
 
 ---
 
-## Kurulum (1/2): Context7 ile Dokümanlara Erişin
+## Hızlı Kurulum: MCP'yi 5 Dakikada Çalıştırın
 
-<div class="highlight-box">
+### `~/.cursor/mcp.json` Dosyası Oluşturun
 
-### Adım 1: Context7 MCP Sunucusunu Kurun
-Bu komut, geliştirme ortamınıza en güncel dokümanların ve en iyi pratiklerin gücünü getirir. Artık eski blog yazılarına veya StackOverflow cevaplarına ihtiyacınız kalmayacak.
-
-**`~/.cursor/mcp.json` dosyanızı oluşturun veya düzenleyin:**
 ```json
-// ~/.cursor/mcp.json
 {
   "mcpServers": {
     "context7": {
       "command": "npx",
       "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "figma-mcp": {
+      "command": "npx", 
+      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR_API_KEY", "--stdio"]
     }
   }
 }
 ```
-</div>
+
+**Cursor'u yeniden başlatın → Hazırsınız!** 🚀
 
 ---
 
-## Kurulum (2/2): Figma ile Tasarımları Koda Çevirin
+## MCP ile Neler Elde Ediyorsunuz?
 
-<div class="highlight-box">
+<div class="two-column">
 
-### Adım 2: Figma MCP Sunucusunu Ekleyin
-Bu entegrasyon, Figma tasarımlarınızı analiz edip koda dönüştürmenizi sağlar. Tasarım sisteminize ait renkleri, boşlukları ve bileşenleri otomatik olarak projenize aktarır.
+<div>
 
-**`~/.cursor/mcp.json` dosyanızı genişletin:**
-```json
-// ~/.cursor/mcp.json
-{
-  "mcpServers": {
-    "context7": { ... }, // Önceki adımdaki gibi kalacak
-    "figma-mcp": {
-      "command": "npx",
-      "args": ["-y", "figma-developer-mcp",
-               "--figma-api-key=FIGMA_API_KEY_BURAYA", "--stdio"]
-    }
-  }
-}
-```
+### ✅ Context7 Avantajları
+
+- Güncel framework dokümanları
+- En iyi pratik örnekleri  
+- Canlı API referansları
+
 </div>
-<p style="font-size: 16px;"><em>`FIGMA_API_KEY_BURAYA` kısmını kendi Figma anahtarınızla değiştirmeyi unutmayın.</em></p>
+
+<div>
+
+### ✅ Figma MCP Avantajları
+
+- Tasarım token'larını kod olarak
+- Otomatik bileşen çevirisi
+- Responsive breakpoint'ler
+
+</div>
+
+</div>
+
+### 🎯 Sonuç: 5 Dakikada Kurulum, Ömür Boyu Verimlilik
 
 ---
 
@@ -483,6 +834,7 @@ Bu entegrasyon, Figma tasarımlarınızı analiz edip koda dönüştürmenizi sa
 <div>
 
 ### ✅ Yapılması Gerekenler
+
 - **Net ve spesifik olun:** Ne istediğinizi tam olarak belirtin.
 - **Bağlam sunun:** "React 18 ile..." gibi versiyon ve teknoloji bilgisi verin.
 - **Araçları birleştirin:** "Figma'daki tasarıma göre Context7'deki en iyi pratiklerle kod yaz."
@@ -494,6 +846,7 @@ Bu entegrasyon, Figma tasarımlarınızı analiz edip koda dönüştürmenizi sa
 <div>
 
 ### ❌ Kaçınılması Gerekenler
+
 - **Körü körüne güvenmek:** AI'ı bir **yardımcı pilot** olarak görün, otopilot değil.
 - **Aşırı bağımlı olmak:** Temel yeteneklerinizi ve problem çözme kaslarınızı zinde tutun.
 - **Güvenliği göz ardı etmek:** Özellikle API anahtarları gibi hassas bilgileri koruyun.
@@ -505,71 +858,90 @@ Bu entegrasyon, Figma tasarımlarınızı analiz edip koda dönüştürmenizi sa
 
 ---
 
-## MCP'nin Geleceği: 2025 ve Ötesi
-
-<div class="two-column">
-
-<div>
-
-### Bugün (Temmuz 2025)
-- **Kurumsal adaptasyon** hız rekorları kırıyor.
-- **300'den fazla aktif MCP sunucusu** ve büyüyen bir ekosistem var.
-- **Tüm büyük IDE'ler** tarafından tam olarak destekleniyor.
-- **Geliştirici topluluğu %400'den fazla** büyüdü.
-
-</div>
-
-<div>
-
-### Yakın Gelecek (2025 ve sonrası)
-- **Çoklu-modal MCP:** Sesli komutlar, video analizleri ve daha fazlası.
-- **Endüstri standartlarının** tam olarak oturması.
-- **Kurumsal ve özelleştirilmiş MCP'lerin** yaygınlaşması.
-- **Otonom geliştirme iş akışları** ile tanışma.
-
-</div>
-
-</div>
+## MCP'nin Geleceği: Yapay Zekanın Yeni Çağı
 
 <div class="highlight-box">
-<p style="text-align: center; font-size: 20px;">
-<strong>Vizyon:</strong> Statik Dokümanlardan → Dinamik Bağlama → Kendi Kendini İyileştiren Yapay Zekaya
+<p style="text-align: center; font-size: 22px;">
+<strong>Vizyon 2026:</strong> MCP = Yapay Zeka için İnternet Protokolü
 </p>
 </div>
-
----
-
-## Takımınız İçin MCP'ye Geçiş Yol Haritası
 
 <div class="three-column" style="font-size: 0.9em;">
 
 <div>
 
-### Faz 1: Keşif (1 Hafta)
-- **Context7** kurulumu ve ilk denemeler.
-- **Temel MCP komutlarını** öğrenme.
-- **Bireysel kullanım** ve test süreçleri.
-- **İlk geri bildirimlerin** toplanması.
+### 🚀 2025 Hedefleri
+
+- **Multi-modal MCP** (ses, görüntü)
+- **WebAssembly desteği**  
+- **Edge computing entegrasyonu**
+- **Real-time collaborative AI**
 
 </div>
 
 <div>
 
-### Faz 2: Adaptasyon (1 Ay)
-- **Figma MCP** gibi yeni araçların entegrasyonu.
-- **Takım içi iş akışları** oluşturma.
-- **Ortak kullanım standartları** belirleme.
-- **İç eğitimler** ve bilgi paylaşımı.
+### 🌍 Ekosistem Büyümesi
+
+- **Fortune 500'ün %70'i** adaptasyon
+- **MCP Registry** merkezi hub
+- **Sertifikalı sunucular**
+- **Enterprise security standards**
 
 </div>
 
 <div>
 
-### Faz 3: Ölçekleme (3 Ay+)
-- **Kuruma özel MCP'ler** geliştirme.
-- **Kurumsal altyapıya** tam entegrasyon.
-- **Verimlilik metrikleri** ve ROI analizi.
-- **Tüm organizasyona** yayılım.
+### 🔮 Uzun Vadeli Vizyon
+
+- **Otonom agentic workflows**
+- **Self-improving AI systems**
+- **Cross-organizational data mesh**
+- **AI infrastructure as code**
+
+</div>
+
+</div>
+
+---
+
+## MCP Adaptasyon Yol Haritası: Başlangıçtan Ölçeklemeye
+
+<div class="two-column">
+
+<div>
+
+### 🚀 Hızlı Başlangıç (1 Hafta)
+
+1. **Context7 + Figma kurulumu**
+2. **İlk demo projeler**
+3. **Takım geri bildirimleri**
+4. **Kullanım kültürü oluşturma**
+
+### 📈 Ölçekleme (1-3 Ay)
+
+1. **Kurumsal MCP'ler** geliştirme
+2. **CI/CD entegrasyonu**
+3. **Performans metrikleri**
+4. **ROI ölçümü ve raporlama**
+
+</div>
+
+<div>
+
+### 💡 Başarı Kriterleri
+
+- **%60 geliştirme hızı artışı** (ilk ay)
+- **%40 kod kalitesi iyileşmesi**
+- **%80 takım memnuniyeti**
+- **%300 prototip hızı**
+
+### 🎯 Hedef Sonuçlar
+
+- Daha hızlı development cycle
+- Yüksek kaliteli, tutarlı kod
+- Takım üretkenliğinde artış
+- Rekabetçi avantaj
 
 </div>
 
@@ -579,22 +951,16 @@ Bu entegrasyon, Figma tasarımlarınızı analiz edip koda dönüştürmenizi sa
 
 <!-- _class: storyly-brand -->
 
-## Teşekkürler! 
+## Teşekkürler
 
-![width:150px](https://cdn.prod.website-files.com/6231812313e8660832a3a4d0/683ea17e00bed61cc8d1d0d4_storyly_logo_V1-01.svg)
+![width:120px](https://cdn.prod.website-files.com/6231812313e8660832a3a4d0/683ea17e00bed61cc8d1d0d4_storyly_logo_V1-01.svg)
 
-<div style="font-size: 0.7em; line-height: 1.5;">
+### 📧 İletişim
 
-### Sorularınız ve İletişim
-- **E-posta**: arinc@appsamurai.com
-- **GitHub**: @elhanarinc  
-- **LinkedIn**: Arınç Elhan
-- **Storyly Platform**: storyly.io
+**Arınç Elhan** - <arinc@appsamurai.com>  
+GitHub: @elhanarinc | LinkedIn: Arınç Elhan
 
-### Faydalı Bağlantılar
-- 🔗 **Context7**: context7.com
-- 🔗 **Figma MCP**: github.com/GLips/Figma-Context-MCP
-- 🔗 **MCP Protokolü**: modelcontextprotocol.io
-- 🔗 **Bu Sunum (GitHub)**: github.com/elhanarinc/cursor-meetup
+### 🔗 Faydalı Linkler
 
-</div>
+**Context7:** context7.com | **MCP Protokolü:** modelcontextprotocol.io  
+**Bu Sunum:** github.com/elhanarinc/cursor-meetup
