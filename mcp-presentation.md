@@ -86,7 +86,7 @@ table {
 
 <!-- _class: storyly-brand -->
 
-# MCP ile Geliştirmede Yeni Çağ
+# MCP ile Geliştirmede Yeni Dönem
 
 **Kodunuzu 10 Kat Hızlandıran Model Context Protocol**
 
@@ -107,15 +107,6 @@ table {
 - **Teknolojiler:** Python, Go, Docker, Node.js, Kubernetes, AWS
 
 </div>
-
----
-
-## Gündem
-
-- ✅ **MCP Nedir?** Neden bir devrim niteliğinde?
-- ✅ **Cursor & MCP:** Verimlilik nasıl en üste çıkar?
-- ✅ **2 Canlı Demo**: Context7 ve Figma ile sıfırdan proje
-- ✅ **Gelecek Vizyonu:** Bizi neler bekliyor?
 
 ---
 
@@ -144,6 +135,15 @@ table {
 </div>
 
 </div>
+
+---
+
+## Gündem
+
+- ✅ **MCP Nedir?** Neden bir devrim niteliğinde?
+- ✅ **Cursor & MCP:** Verimlilik nasıl en üste çıkar?
+- ✅ **2 Canlı Demo**: Context7 ve Figma ile sıfırdan proje
+- ✅ **Gelecek Vizyonu:** Bizi neler bekliyor?
 
 ---
 
@@ -198,7 +198,7 @@ table {
 
 <!-- _class: lead -->
 
-# MCP'nin Teknik Altyapısı: Motor Nasıl Çalışır?
+# MCP'nin Teknik Altyapısı: Nasıl Çalışır?
 
 ---
 
@@ -380,68 +380,9 @@ data: {"jsonrpc": "2.0", "id": "123",
 
 ---
 
-## Session Yönetimi: Bağlantıyı Canlı Tutar
-
-### Session Nasıl Çalışır?
-
-```http
-POST /mcp
-Mcp-Session-Id: uuid-1234-5678
-MCP-Protocol-Version: 2025-06-18
-Authorization: Bearer <token>
-```
-
-**Session Yaşam Döngüsü:**
-
-1. **Başlangıç** → Session ID alır  
-2. **Devam** → Her istekte Session ID gönderir
-3. **Yönetim** → Server durumu takip eder
-4. **Bitiş** → Timeout veya manuel kapatma
-
----
-
-## Güvenlik: Enterprise Seviye Koruma
-
-### Çok Katmanlı Güvenlik Sistemi
-
-<div class="two-column">
-
-<div>
-
-#### Transport Güvenliği
-
-- **HTTPS + OAuth 2.0**
-- **Session tabanlı yetkilendirme**
-- **Origin validation + CORS**
-
-</div>
-
-<div>
-
-#### Veri Güvenliği  
-
-- **Granular izin kontrolü**
-- **Sıfır güven modeli**
-- **Dinamik yetki yönetimi**
-
-</div>
-
-</div>
-
-### Örnek Yetki Yapısı
-
-```json
-{
-  "tools": {"required": ["file:read", "db:query"]},
-  "resources": {"scopes": ["user:*", "project:123"]}
-}
-```
-
----
-
 ## Gerçek Hayat Örneği: "React Optimizasyonu Yap"
 
-### MCP Motor Nasıl Çalışıyor? (1/2)
+### MCP Nasıl Çalışıyor? (1/2)
 
 <div class="two-column">
 
@@ -478,7 +419,7 @@ Eş Zamanlı İstekler:
 
 ## Gerçek Hayat Örneği: "React Optimizasyonu Yap"
 
-### MCP Motor Nasıl Çalışıyor? (2/2)
+### MCP Nasıl Çalışıyor? (2/2)
 
 #### 3. Sonuçları Birleştirme (300ms)
 
@@ -489,12 +430,6 @@ Bilgi Sentezi:
 ✓ Optimize edilebilir alanlar (GitHub'dan)
 → Özelleştirilmiş çözüm üretimi
 ```
-
-### ⚡ Gerçek Dünya Başarı Hikayeleri
-
-- **Raygun:** Problem çözüm süresi %40 azaldı
-- **Block:** 12,000+ günlük araç çağrısı, 200ms altı gecikme  
-- **Apollo:** 500+ eş zamanlı satış süreci yönetimi
 
 ---
 
@@ -568,41 +503,10 @@ Yapay zeka, **SSE stream** üzerinden aldığı bu güncel bilgilerle, projenin 
 
 ---
 
-## MCP Size Neler Kazandırır?
-
-<div class="two-column">
-
-<div>
-
-### 🚀 Hız: Saatlerce Zaman Kazanın
-
-Manuel doküman okuma, araştırma yapma ve copy-paste işlemlerini unutun. Fikirden çalışan koda geçiş sürenizi **10 katına** çıkarın.
-
-### ✅ Kalite: Güncel ve Doğru Kod
-
-Framework'lerin en son sürümleri, kanıtlanmış güvenlik pratikleri ve proje standartlarınıza uygun kod. Teknik borç biriktirme derdine son.
-
-</div>
-<div>
-
-### 💡 Odak: Yaratıcılık, Rutin İş Değil
-
-Boilerplate kod yazmak, paket yönetimi, CSS ayarları gibi rutin işleri AI'ya bırakın. Enerjinizi **gerçek değer yaratacak** işlere harcayın.
-
-### 🌐 Bütünlük: Tüm Araçlarınız Bir Arada
-
-Figma, GitHub, Notion, veritabanınız... Hepsi tek bir akış içinde çalışsın. Araç değiştirme, context kaybetme derdi yok.
-
-</div>
-</div>
-
----
 
 ## MCP Ekosistemine Hızlı Bakış (2025)
 
-<div class="two-column">
-
-<div>
+<div class="one-column">
 
 ### 🔥 En Popüler MCP'ler
 
@@ -614,19 +518,6 @@ Figma, GitHub, Notion, veritabanınız... Hepsi tek bir akış içinde çalışs
 
 </div>
 
-<div>
-
-### 📊 Büyüme Metrikleri
-
-- **300+** aktif MCP sunucusu
-- **50+** günlük yeni kurulum  
-- **400%** geliştirici topluluk büyümesi
-- **70%** Fortune 500 adaptasyon hedefi (2026)
-
-</div>
-
-</div>
-
 ---
 
 <!-- _class: demo-screen -->
@@ -634,40 +525,6 @@ Figma, GitHub, Notion, veritabanınız... Hepsi tek bir akış içinde çalışs
 # 🚀 Canlı Demo Zamanı
 
 ## Context7 ve Figma MCP ile Sıfırdan Proje
-
----
-
-## 🚀 Canlı Demo: MCP Gücünü Gösterelim
-
-<div class="two-column">
-
-<div>
-
-### 🎯 Demo Hedefi
-
-Modern **React + TypeScript** todo uygulaması:
-
-- ⚡ Context7 → Güncel dokümanlar
-- 🎨 Figma → Tasarım sistemleri  
-- 🔧 File System → Kod oluşturma
-- **Süre: 8 dakika**
-
-</div>
-
-<div>
-
-### 📊 Beklenen Sonuç
-
-- ✅ Tamamen çalışan uygulama
-- ✅ Modern React patterns
-- ✅ Figma tasarım uyumluluğu
-- ✅ Production-ready kod
-
-**Geleneksel: 4-6 saat → MCP: 8 dakika!**
-
-</div>
-
-</div>
 
 ---
 
@@ -851,97 +708,6 @@ Modern **React + TypeScript** todo uygulaması:
 - **Aşırı bağımlı olmak:** Temel yeteneklerinizi ve problem çözme kaslarınızı zinde tutun.
 - **Güvenliği göz ardı etmek:** Özellikle API anahtarları gibi hassas bilgileri koruyun.
 - **Genel sorular sormak:** "Bana bir web sitesi yap" yerine, "Bana şu özelliklerde bir ana sayfa bileşeni yap" deyin.
-
-</div>
-
-</div>
-
----
-
-## MCP'nin Geleceği: Yapay Zekanın Yeni Çağı
-
-<div class="highlight-box">
-<p style="text-align: center; font-size: 22px;">
-<strong>Vizyon 2026:</strong> MCP = Yapay Zeka için İnternet Protokolü
-</p>
-</div>
-
-<div class="three-column" style="font-size: 0.9em;">
-
-<div>
-
-### 🚀 2025 Hedefleri
-
-- **Multi-modal MCP** (ses, görüntü)
-- **WebAssembly desteği**  
-- **Edge computing entegrasyonu**
-- **Real-time collaborative AI**
-
-</div>
-
-<div>
-
-### 🌍 Ekosistem Büyümesi
-
-- **Fortune 500'ün %70'i** adaptasyon
-- **MCP Registry** merkezi hub
-- **Sertifikalı sunucular**
-- **Enterprise security standards**
-
-</div>
-
-<div>
-
-### 🔮 Uzun Vadeli Vizyon
-
-- **Otonom agentic workflows**
-- **Self-improving AI systems**
-- **Cross-organizational data mesh**
-- **AI infrastructure as code**
-
-</div>
-
-</div>
-
----
-
-## MCP Adaptasyon Yol Haritası: Başlangıçtan Ölçeklemeye
-
-<div class="two-column">
-
-<div>
-
-### 🚀 Hızlı Başlangıç (1 Hafta)
-
-1. **Context7 + Figma kurulumu**
-2. **İlk demo projeler**
-3. **Takım geri bildirimleri**
-4. **Kullanım kültürü oluşturma**
-
-### 📈 Ölçekleme (1-3 Ay)
-
-1. **Kurumsal MCP'ler** geliştirme
-2. **CI/CD entegrasyonu**
-3. **Performans metrikleri**
-4. **ROI ölçümü ve raporlama**
-
-</div>
-
-<div>
-
-### 💡 Başarı Kriterleri
-
-- **%60 geliştirme hızı artışı** (ilk ay)
-- **%40 kod kalitesi iyileşmesi**
-- **%80 takım memnuniyeti**
-- **%300 prototip hızı**
-
-### 🎯 Hedef Sonuçlar
-
-- Daha hızlı development cycle
-- Yüksek kaliteli, tutarlı kod
-- Takım üretkenliğinde artış
-- Rekabetçi avantaj
 
 </div>
 
